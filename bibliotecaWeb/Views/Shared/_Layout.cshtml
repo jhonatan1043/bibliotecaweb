@@ -1,0 +1,148 @@
+﻿@{
+    var currentController = (ViewContext.RouteData.Values["controller"] ?? "").ToString();
+
+    Func<string, string> isActiveController = (c) =>
+        currentController.Equals(c, StringComparison.OrdinalIgnoreCase) ? "active" : "";
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>@ViewBag.Title - Biblioteca</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    @Styles.Render("~/Content/css")
+    @Scripts.Render("~/bundles/modernizr")
+
+    <style>
+        body { padding-top: 50px; background:#fafafa; }
+
+        .sidebar {
+            position: fixed;
+            top: 50px;
+            bottom: 0;
+            left: 0;
+            width: 260px;
+            background: #ffffff;
+            border-right: 1px solid #e7e7e7;
+            padding: 14px 0;
+            overflow-y: auto;
+        }
+
+        .sidebar-title {
+            padding: 0 20px 10px;
+            color: #777;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 12px;
+            letter-spacing: .4px;
+        }
+
+        .menu {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .menu-item a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 18px;
+            color: #333;
+            text-decoration: none;
+            border-left: 4px solid transparent;
+        }
+
+        .menu-item a:hover {
+            background: #f5f5f5;
+            text-decoration: none;
+        }
+
+        .menu-item.active a {
+            background: #f0f7ff;
+            border-left-color: #337ab7;
+            font-weight: 600;
+        }
+
+        .menu-icon {
+            width: 26px;
+            height: 26px;
+            border-radius: 6px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: #f5f5f5;
+            color: #333;
+            font-size: 14px;
+        }
+
+        .menu-item.active .menu-icon {
+            background: #337ab7;
+            color: #fff;
+        }
+
+        /* Content */
+        .content-wrapper {
+            margin-left: 260px;
+            padding: 22px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <nav class="navbar navbar-inverse navbar-fixed-top">
+        <div class="container-fluid">
+            <div class="navbar-header">
+                @Html.ActionLink("📚 Biblioteca", "Index", "Autores", null, new { @class = "navbar-brand" })
+            </div>
+        </div>
+    </nav>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="sidebar-title">Menú</div>
+
+        <ul class="menu">
+            <li class="menu-item @isActiveController("Autores")">
+                <a href="@Url.Action("Index","Autores")">
+                    <span class="menu-icon">A</span>
+                    <span>Autores</span>
+                </a>
+            </li>
+
+            <li class="menu-item @isActiveController("Libros")">
+                <a href="@Url.Action("Index","Libros")">
+                    <span class="menu-icon">L</span>
+                    <span>Libros</span>
+                </a>
+            </li>
+        </ul>
+    </aside>
+
+    <!-- CONTENT -->
+    <main class="content-wrapper">
+
+        @if (TempData["Ok"] != null)
+        {
+            <div class="alert alert-success">@TempData["Ok"]</div>
+        }
+
+        @RenderBody()
+
+        <hr />
+        <footer class="text-center">
+            <p>&copy; @DateTime.Now.Year - Sistema Biblioteca</p>
+        </footer>
+    </main>
+
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/bootstrap")
+
+    @RenderSection("scripts", required: false)
+
+</body>
+</html>

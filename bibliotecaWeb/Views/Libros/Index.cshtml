@@ -1,0 +1,41 @@
+﻿@model System.Collections.Generic.List<Application.DTOs.LibroDto>
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@{
+    ViewBag.Title = "Libros";
+}
+
+<h2>Libros</h2>
+
+<p>
+    @Html.ActionLink("Crear Libro", "Crear", null, new { @class = "btn btn-primary" })
+</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Título</th>
+            <th>Año</th>
+            <th>Género</th>
+            <th>Páginas</th>
+            <th>Autor</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var l in Model)
+        {
+            <tr>
+                <td>@l.LibroId</td>
+                <td>@l.Titulo</td>
+                <td>@l.Anio</td>
+                <td>@l.Genero</td>
+                <td>@l.NumeroPaginas</td>
+                <td>@l.AutorNombre</td>
+            </tr>
+        }
+    </tbody>
+</table>

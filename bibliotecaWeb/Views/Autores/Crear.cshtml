@@ -1,0 +1,49 @@
+﻿@model bibliotecaWeb.Models.AutorCreateViewModel
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@{
+    ViewBag.Title = "Crear Autor";
+}
+
+<h2>Crear Autor</h2>
+
+@if (TempData["Ok"] != null)
+{
+    <div class="alert alert-success">@TempData["Ok"]</div>
+}
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.NombreCompleto)
+        @Html.TextBoxFor(m => m.NombreCompleto, new { @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.NombreCompleto, "", new { @class = "text-danger" })
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.FechaNacimiento)
+        @Html.TextBoxFor(m => m.FechaNacimiento, "{0:yyyy-MM-dd}", new { @class = "form-control", type = "date" })
+        @Html.ValidationMessageFor(m => m.FechaNacimiento, "", new { @class = "text-danger" })
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.CiudadProcedencia)
+        @Html.TextBoxFor(m => m.CiudadProcedencia, new { @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.CiudadProcedencia, "", new { @class = "text-danger" })
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.CorreoElectronico)
+        @Html.TextBoxFor(m => m.CorreoElectronico, new { @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.CorreoElectronico, "", new { @class = "text-danger" })
+    </div>
+
+    <button class="btn btn-primary" type="submit">Guardar</button>
+    @Html.ActionLink("Ver autores", "Index", null, new { @class = "btn btn-default" })
+}
